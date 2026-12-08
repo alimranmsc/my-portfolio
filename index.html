@@ -332,7 +332,7 @@ footer b{color:#fff}
     <div class="sec-head">
       <p class="no">06 — Contact</p>
       <h2>Contact Me</h2>
-      <p>Have a project in mind? Reach me directly, or send a message with the form — it opens in your email app, addressed to me.</p>
+      <p>Have a project in mind? Reach me directly, or send a message with the form — it will come straight to my email.</p>
     </div>
     <div class="contact-grid">
       <div class="card">
@@ -341,24 +341,29 @@ footer b{color:#fff}
         <div class="citem"><div class="ic">📍</div><div><b>Location</b><span>Akua Hajibari, Mymensingh, Bangladesh</span></div></div>
       </div>
       <div class="card">
-        <form id="contactForm" novalidate>
+        <form id="contactForm" action="https://formsubmit.co/alimran0198488@gmail.com" method="POST" novalidate>
           <label>Your Name
-            <input type="text" id="fName" placeholder="Enter your name" autocomplete="name" />
+            <input type="text" id="fName" name="name" placeholder="Enter your name" autocomplete="name" />
             <span class="err" id="eName">Please enter your name.</span>
           </label>
           <label>Your Email
-            <input type="email" id="fEmail" placeholder="Enter your email" autocomplete="email" />
+            <input type="email" id="fEmail" name="email" placeholder="Enter your email" autocomplete="email" />
             <span class="err" id="eEmail">Please enter a valid email address.</span>
           </label>
           <label>Subject
-            <input type="text" id="fSubject" placeholder="What is this about?" />
+            <input type="text" id="fSubject" name="subject" placeholder="What is this about?" />
           </label>
           <label>Message
-            <textarea id="fMsg" placeholder="Write your message..."></textarea>
+            <textarea id="fMsg" name="message" placeholder="Write your message..."></textarea>
             <span class="err" id="eMsg">Please write a message.</span>
           </label>
+          <input type="hidden" name="_subject" value="New message from your portfolio website" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://alimranmsc.github.io/my-portfolio/?sent=1#contact" />
           <button type="submit" class="btn btn-navy">Send Message</button>
-          <p class="note">This opens your email app with the message ready to send to alimran0198488@gmail.com.</p>
+          <p class="note" id="sentNote" style="display:none">Thank you! Your message has been sent — I will reply soon.</p>
+          <p class="note">Your message will be sent directly to alimran0198488@gmail.com.</p>
         </form>
       </div>
     </div>
@@ -397,24 +402,21 @@ footer b{color:#fff}
   window.addEventListener('scroll', showBars, {passive:true});
   showBars();
 
-  // Contact form -> opens visitor's email app (no server on a static page)
+  // Contact form -> sent directly to alimran0198488@gmail.com via FormSubmit (no server on a static page)
   var form = document.getElementById('contactForm');
+  if(window.location.search.indexOf('sent=1') !== -1){
+    document.getElementById('sentNote').style.display = 'block';
+  }
   form.addEventListener('submit', function(e){
-    e.preventDefault();
     var name = document.getElementById('fName').value.trim();
     var email = document.getElementById('fEmail').value.trim();
-    var subject = document.getElementById('fSubject').value.trim();
     var msg = document.getElementById('fMsg').value.trim();
     var ok = true;
     document.getElementById('eName').style.display = name ? 'none' : 'block'; if(!name) ok = false;
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     document.getElementById('eEmail').style.display = emailOk ? 'none' : 'block'; if(!emailOk) ok = false;
     document.getElementById('eMsg').style.display = msg ? 'none' : 'block'; if(!msg) ok = false;
-    if(!ok) return;
-    var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + msg;
-    window.location.href = 'mailto:alimran0198488@gmail.com?subject=' +
-      encodeURIComponent(subject || 'Message from portfolio website') +
-      '&body=' + encodeURIComponent(body);
+    if(!ok) e.preventDefault();
   });
 })();
 </script>
