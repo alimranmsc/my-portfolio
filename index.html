@@ -341,7 +341,7 @@ footer b{color:#fff}
         <div class="citem"><div class="ic">📍</div><div><b>Location</b><span>Akua Hajibari, Mymensingh, Bangladesh</span></div></div>
       </div>
       <div class="card">
-        <form id="contactForm" action="https://formsubmit.co/alimran0198488@gmail.com" method="POST" novalidate>
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <label>Your Name
             <input type="text" id="fName" name="name" placeholder="Enter your name" autocomplete="name" />
             <span class="err" id="eName">Please enter your name.</span>
@@ -357,10 +357,9 @@ footer b{color:#fff}
             <textarea id="fMsg" name="message" placeholder="Write your message..."></textarea>
             <span class="err" id="eMsg">Please write a message.</span>
           </label>
-          <input type="hidden" name="_subject" value="New message from your portfolio website" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_next" value="https://alimranmsc.github.io/my-portfolio/?sent=1#contact" />
+          <input type="hidden" name="access_key" value="623a21b5-4d6c-44e1-ae15-6f165e17d817" />
+          <input type="hidden" name="redirect" value="https://alimranmsc.github.io/my-portfolio/?sent=1#contact" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
           <button type="submit" class="btn btn-navy">Send Message</button>
           <p class="note" id="sentNote" style="display:none">Thank you! Your message has been sent — I will reply soon.</p>
           <p class="note">Your message will be sent directly to alimran0198488@gmail.com.</p>
@@ -402,7 +401,7 @@ footer b{color:#fff}
   window.addEventListener('scroll', showBars, {passive:true});
   showBars();
 
-  // Contact form -> sent directly to alimran0198488@gmail.com via FormSubmit (no server on a static page)
+  // Contact form -> sent directly to alimran0198488@gmail.com via Web3Forms (no server on a static page)
   var form = document.getElementById('contactForm');
   if(window.location.search.indexOf('sent=1') !== -1){
     document.getElementById('sentNote').style.display = 'block';
