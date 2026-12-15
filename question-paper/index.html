@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>প্রশ্নপত্র তৈরি</title>
+<link rel="preconnect" href="https://fonts.maateen.me" crossorigin>
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+<link href="https://fonts.maateen.me/siyam-rupali/font.css" rel="stylesheet">
+<link href="https://fonts.maateen.me/nikosh/font.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:"SolaimanLipi","Hind Siliguri","Noto Sans Bengali",sans-serif;color:#17352b;background:#e8f3ec;overflow:hidden}
+button,select,input{font-family:inherit;min-height:36px}
+button{cursor:pointer}
+/* ===== top bar ===== */
+#topbar{height:58px;background:#fbfefc;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#0a7a55 55%,#f5b921 55% 82%,#e5484d 82%) 1;position:relative;z-index:40}
+#drawerBtn{width:36px;height:38px;border:none;background:transparent;border-radius:9px;display:grid;place-items:center;color:#23483a;padding:0}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(145deg,#0d8a5f,#065f43);color:#fff;display:grid;place-items:center;position:relative;flex:none}
+.logo:after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#ff7a1a;border:2px solid #fff}
+.titleWrap h1{font-size:19px;margin:0;color:#075f43;line-height:1.05}
+.titleWrap p{margin:0;font-size:12px;color:#6b7f74;white-space:nowrap}
+.counters{margin:0 auto;display:flex;gap:10px}
+.pill{border:1px solid #cfe3d6;background:#f2faf4;border-radius:999px;padding:4px 14px;font-size:13.5px;color:#4c6a5a;display:flex;gap:7px;align-items:center}
+.pill b{color:#075f43}.dot{width:8px;height:8px;border-radius:50%;background:#12a150}.dot.y{background:#f5b921}
+.topBtn{border:1px solid #d7e5dc;background:#fff;border-radius:10px;padding:6px 15px;font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:6px;color:#23483a}
+.topBtn:disabled{opacity:.55;cursor:default}
+#printBtn{background:linear-gradient(145deg,#0d8a5f,#065f43);color:#fff;border:none;border-radius:10px;padding:8px 18px;font-size:15.5px;font-weight:700;box-shadow:0 3px 10px rgba(6,95,67,.3);display:flex;align-items:center;gap:7px}
+/* ===== layout ===== */
+#app{display:flex;height:calc(100% - 58px)}
+#toolbar{width:312px;flex:none;background:#f4faf5;border-right:1px solid #d9e8de;overflow-y:auto;padding:8px 12px 90px;z-index:30;scrollbar-width:thin;scrollbar-color:#b9d6c3 transparent}
+#toolbar::-webkit-scrollbar{width:5px}#toolbar::-webkit-scrollbar-thumb{background:#b9d6c3;border-radius:99px}
+.sec{position:relative}.sec:before{content:"";position:absolute;left:-12px;top:11px;width:3.5px;height:25px;border-radius:0 4px 4px 0;background:#0a7a55}
+#secText:before{background:#f5b921}#secPage:before{background:#3b82c4}#secFile:before{background:#8b5cf6}
+#workspace{flex:1;overflow:auto;background:radial-gradient(circle,rgba(120,160,135,.28) 1px,transparent 1.15px) 0 0/22px 22px,linear-gradient(160deg,#f0f7f1,#e6f1e8 60%,#f4f1e0);padding:16px 10px 60px}
+.secHead{display:flex;align-items:center;gap:9px;width:100%;background:none;border:none;font-size:16px;font-weight:700;color:#17352b;padding:9px 2px;text-align:left}
+.secHead .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:14px;background:#d9f0e2;color:#075f43}
+.secHead .ic.y{background:#fdeec3;color:#9a6b00}.secHead .ic.b{background:#dcebfd;color:#1c4f9c}.secHead .ic.p{background:#f3e2fb;color:#6d28a8}
+.secHead .chev{margin-left:auto;color:#7d9487;transition:.2s}
+.sec.closed .chev{transform:rotate(-90deg)}.sec.closed .secBody{display:none}
+.secBody{padding:2px 0 14px;border-bottom:1px solid #e0ede3;margin-bottom:6px}
+#addQ{width:100%;border:none;border-radius:12px;padding:10px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(145deg,#ff8a3d,#f2541b);box-shadow:0 4px 12px rgba(242,84,27,.35);margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.toolBtn{background:#fff;border:1px solid #dcebe0;border-radius:13px;padding:8px 4px 6px;font-size:14px;font-weight:600;color:#23483a;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 1px 3px rgba(20,60,40,.06);position:relative}
+.toolBtn:hover{border-color:#0d8a5f}.toolBtn .ti{font-size:17px;color:#0a7a55;line-height:1.1;display:grid;place-items:center;min-height:20px}.toolBtn .ti svg{display:block}
+.toolBtn .dd{position:absolute;top:3px;right:7px;font-size:10px;color:#8aa596}
+.toolBtn.on{background:#e2f4e8;border-color:#0d8a5f}
+.subLabel{font-size:13.5px;color:#5d7467;font-weight:600;margin:14px 0 7px}
+select.full,input.full{width:100%;border:1px solid #d7e5dc;border-radius:10px;background:#fff;padding:7px 10px;font-size:15px;margin-bottom:9px;color:#17352b}
+.wideBtn{width:100%;background:#fff;border:1px solid #dcebe0;border-radius:10px;padding:8px;font-size:15px;font-weight:600;color:#23483a;margin-bottom:9px}
+.fmtRow{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #dcebe0;border-radius:10px;overflow:hidden;background:#fff}
+.fmtRow button{border:none;background:#fff;border-right:1px solid #e4efe7;font-size:15px;padding:8px 0}
+.fmtRow button:last-child{border-right:none}.fmtRow button:hover{background:#eaf6ee}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sliderRow{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:8px}
+.sliderRow label{flex:0 0 108px;color:#3c5a4c;font-weight:600}
+.sliderRow input[type=range]{flex:1;accent-color:#0a7a55;min-height:36px}
+.sliderRow output{flex:0 0 44px;text-align:right;font-weight:700;color:#075f43}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #dcebe0;border-radius:10px;overflow:hidden;background:#fff;margin-bottom:9px}
+.seg button{border:none;background:#fff;border-right:1px solid #e4efe7;padding:8px 2px;font-size:14.5px;font-weight:600}
+.seg button:last-child{border-right:none}.seg button.on{background:#0a7a55;color:#fff}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;padding:7px 2px;cursor:pointer}
+.chk input{width:19px;height:19px;accent-color:#0a7a55;flex:none}
+.menuWrap{position:relative}
+ .menu{position:absolute;left:0;right:0;min-width:248px;top:calc(100% + 6px);background:#fff;border:1px solid #d7e5dc;border-radius:12px;box-shadow:0 14px 34px rgba(15,50,35,.2);padding:6px;z-index:60;display:none;max-height:320px;overflow:auto}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 10px;font-size:15px;border-radius:8px}
+.menu button:hover{background:#eaf6ee}
+.menu .mh{font-size:12.5px;color:#7d9487;font-weight:700;padding:7px 10px 2px}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+.palette button{text-align:center;font-size:18px;padding:7px 0}
+/* ===== sheet ===== */
+#sheetScale{margin:0 auto;transform-origin:top left;width:794px}
+#sheet{font-family:"SolaimanLipi","Hind Siliguri",sans-serif;background:#fff;width:794px;min-height:1123px;margin:0 auto;box-shadow:0 14px 44px rgba(25,60,42,.22);position:relative;color:#111;padding:48px 56px 64px;font-size:16px;line-height:1.55;display:flex;flex-direction:column}
+#sheet.land{width:1123px;min-height:794px}
+#sheetScale.land{width:1123px}
+[contenteditable]{outline:none;border-radius:3px;min-width:20px}
+[contenteditable]:hover{background:#f4faf5}
+[contenteditable]:focus{background:#eef8f1;box-shadow:0 0 0 1.5px #9fd3b4}
+[contenteditable]:empty:before{content:attr(data-ph);color:#93a7c4;pointer-events:none}
+.hSchool{text-align:center;font-size:1.32em;font-weight:600;line-height:1.35}
+.hAddr{text-align:center;font-size:1.06em}
+.hExam{text-align:center;font-size:1.12em;font-weight:500}
+.hMeta{display:flex;justify-content:center;gap:70px;margin-top:4px;font-weight:500}
+.hMeta [contenteditable]{border-bottom:1.5px dotted #555;padding:0 14px;text-align:center}
+.hRow{display:flex;justify-content:space-between;margin-top:6px;font-weight:500}
+.hRow [contenteditable]{border-bottom:1.5px dotted #555;padding:0 8px}
+.hRule{border-bottom:2.2px solid #111;margin:8px 0 14px}
+#setLabel{text-align:center;font-weight:700;border:1.6px solid #111;display:inline-block;padding:1px 18px;border-radius:4px}
+.setWrap{text-align:center;margin-bottom:8px}
+#nameRoll{display:flex;gap:26px;margin-bottom:12px;font-weight:600}
+#nameRoll span{flex:1;border-bottom:1.5px dotted #555;padding-bottom:2px}
+#nameRoll span:first-child{flex:2}
+#blocks{column-gap:34px}
+.block{position:relative;padding:3px 6px;margin:0 -6px;border-radius:6px;break-inside:avoid}
+.block.sel{background:#f2faf4;box-shadow:0 0 0 1.5px #9fd3b4}
+.qRow{display:flex;gap:8px;align-items:flex-start}
+.qNum{font-weight:700;flex:none;cursor:pointer;min-width:30px}
+.qBody{flex:1;min-width:0}
+.qMarks{flex:none;width:52px;text-align:right;color:#555}
+.qMarks [contenteditable]{display:inline-block;min-width:24px;text-align:center}
+.subRow{display:flex;gap:7px;margin-left:34px;align-items:flex-start}
+.subLab{flex:none;font-weight:600;min-width:34px}
+.optGrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px;margin-left:34px}
+.optRow{display:flex;gap:7px;align-items:flex-start}
+.secBlock{text-align:center;font-weight:700;font-size:1.12em;text-decoration:underline;margin:6px 0}
+.instrBlock{font-style:italic}
+.textBox{border:1.4px solid #333;padding:10px 14px;border-radius:4px}
+table.qTable{border-collapse:collapse;width:100%;margin:6px 0}
+table.qTable td{border:1.2px solid #333;padding:6px 9px;min-width:52px}
+.imgBlock{text-align:center}
+.imgBlock img{max-width:100%}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 3px;line-height:1.15}
+.frac .num{border-bottom:1.4px solid currentColor;padding:0 7px}
+.frac .den{padding:0 7px}
+.blank{display:inline-block;border-bottom:1.6px dotted #333;min-width:110px;height:1em;vertical-align:bottom}
+.omrBox{border:1.6px solid #111;padding:14px 18px}
+.omrTop{display:flex;flex-wrap:wrap;gap:22px;margin-bottom:12px}
+.omrField b{display:block;font-size:.92em;margin-bottom:4px}
+.bubbles{display:flex;gap:5px;flex-wrap:wrap}
+.bubble{width:23px;height:23px;border:1.4px solid #111;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+.omrGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px 20px;margin-top:10px}
+.omrQ{display:flex;align-items:center;gap:6px}
+.omrQ .qn{font-weight:700;min-width:26px}
+#ctxBar{position:absolute;z-index:50;background:#123c2c;color:#fff;border-radius:10px;padding:4px;display:none;gap:2px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#ctxBar button{background:none;border:none;color:#fff;font-size:15px;padding:6px 9px;border-radius:7px;min-height:36px;min-width:36px}
+#ctxBar button:hover{background:#1d5c44}
+#watermark{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;overflow:hidden}
+#watermark span{font-size:88px;font-weight:700;color:rgba(10,122,85,.09);transform:rotate(-32deg);white-space:nowrap}
+#sheetFooter{position:absolute;left:56px;right:56px;bottom:26px;display:flex;justify-content:space-between;color:#555;font-size:.9em;border-top:1px dashed #bbb;padding-top:6px}
+.sheetNote{text-align:center;color:#6b7f74;font-size:13.5px;margin-top:16px}
+.pageEdge{border-top:1.6px dashed #a9bdb0;margin-top:auto;padding-top:0}
+.blockAdd{position:absolute;left:-36px;top:1px;width:24px;height:24px;min-height:24px;border-radius:50%;border:1.5px solid #0a7a55;background:#fff;color:#0a7a55;font-size:15px;line-height:1;display:none;place-items:center;padding:0;z-index:5}
+.block:hover .blockAdd,.block.sel .blockAdd{display:grid}
+.block.msel{background:#e8f5ec;box-shadow:0 0 0 1.5px #0a7a55}
+table.qTable td.cellSel{background:#d9f0e2}
+.imgBlock img{cursor:grab}
+/* help */
+#helpBtn{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:52px;height:52px;border-radius:50%;border:none;background:linear-gradient(145deg,#ff8a3d,#f2541b);color:#fff;font-size:24px;font-weight:700;box-shadow:0 8px 22px rgba(242,84,27,.45);z-index:70}
+#helpCard{position:relative;width:min(920px,100%);margin:0 auto 20px;background:#fff;border-radius:14px;border-left:5px solid #f5b921;box-shadow:0 20px 50px rgba(15,50,35,.28);padding:16px 22px;display:none}
+#helpCard.open{display:block}
+#helpCard h2{margin:0 30px 8px 0;font-size:16.5px}
+#helpCard ol{margin:0;padding-left:22px;line-height:1.68;font-size:15px}
+#helpClose{position:absolute;top:10px;right:12px;background:none;border:none;font-size:19px;color:#7d9487}
+.linkBtn{background:none;border:none;color:#0a7a55;text-decoration:underline;font-size:15.5px;padding:8px 0}
+/* modal */
+#modalBack{position:fixed;inset:0;background:rgba(18,45,34,.45);z-index:80;display:none;place-items:center;padding:14px}
+#modalBack.open{display:grid}
+#modal{background:#fff;border-radius:16px;width:min(480px,100%);max-height:86vh;overflow:auto;padding:20px 22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+#modal h2{margin:0 0 14px;font-size:19px;color:#075f43}
+#modal label.fl{display:block;font-size:14px;font-weight:600;color:#3c5a4c;margin:10px 0 4px}
+.mRow{display:flex;gap:10px;margin-top:18px}
+.mRow button{flex:1;border-radius:10px;padding:10px;font-size:15.5px;font-weight:700}
+.mOk{background:#0a7a55;color:#fff;border:none}.mCancel{background:#eef4f0;border:1px solid #d7e5dc}
+.listItem{display:flex;align-items:center;gap:8px;border:1px solid #e0ede3;border-radius:10px;padding:9px 12px;margin-bottom:8px}
+.listItem .nm{flex:1;font-weight:600}
+.listItem button{border:1px solid #d7e5dc;background:#fff;border-radius:8px;padding:5px 12px;font-weight:600}
+.emptyNote{color:#7d9487;text-align:center;padding:16px 0}
+#toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:#123c2c;color:#fff;padding:11px 22px;border-radius:999px;font-size:15px;z-index:90;transition:.3s;opacity:0;pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%);opacity:1}
+@media(max-width:860px){
+  .titleWrap p{display:none}.counters{display:none}
+  #toolbar{position:fixed;left:0;top:58px;bottom:0;display:none;box-shadow:14px 0 34px rgba(15,50,35,.25);width:min(312px,88vw)}
+  #toolbar.open{display:block}
+  #topbar{gap:8px;padding:0 10px}
+  .titleWrap h1{font-size:16px;white-space:nowrap}
+  .topBtn{padding:6px 9px;font-size:0;gap:0}
+  #printBtn{padding:8px 12px;white-space:nowrap;font-size:14.5px}
+}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #topbar,#toolbar,#helpBtn,#helpCard,#ctxBar,#toast,#modalBack,.sheetNote,.blockAdd{display:none!important}
+  #app{height:auto;display:block}
+  #workspace{overflow:visible;background:#fff;padding:0}
+  #sheetScale{transform:none!important;width:auto!important;height:auto!important;margin:0}
+  #sheet{box-shadow:none;width:auto!important;min-height:auto;margin:0}
+  .block.sel{background:none;box-shadow:none}
+  [contenteditable]:empty:before{content:""}
+  .pageEdge{display:none}
+}
+</style>
+<style id="pageStyle">@page{size:A4 portrait;margin:0}</style>
+</head>
+<body>
+
+<header id="topbar">
+  <button id="drawerBtn" aria-label="টুলবার খুলুন/বন্ধ করুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16"/></svg></button>
+  <div class="logo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" fill="rgba(255,255,255,.16)"/><path d="M14 3v4h4"/><path d="M9.5 12h6M9.5 15.5h6"/></svg></div>
+  <div class="titleWrap"><h1>প্রশ্নপত্র তৈরি</h1><p>A4 পেপারে সরাসরি লিখুন, শেষে PDF করুন</p></div>
+  <div class="counters">
+    <span class="pill"><span class="dot"></span>মোট প্রশ্ন <b id="qCount">১টি</b></span>
+    <span class="pill"><span class="dot y"></span>নম্বর যোগফল <b id="marksSum">0</b></span>
+  </div>
+  <button class="topBtn" id="undoBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4"/><path d="M4 9h9a6 6 0 0 1 0 12h-3"/></svg>ফিরুন</button>
+  <button class="topBtn" id="redoBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4 4-4 4"/><path d="M20 9h-9a6 6 0 0 0 0 12h3"/></svg>আবার</button>
+  <button id="printBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 13h10v8H7z" fill="rgba(255,255,255,.18)"/></svg>PDF / প্রিন্ট</button>
+</header>
+
+<div id="app">
+<aside id="toolbar">
+
+  <!-- যোগ করুন -->
+  <section class="sec" id="secAdd">
+    <button class="secHead"><span class="ic">＋</span>যোগ করুন<span class="chev">⌄</span></button>
+    <div class="secBody">
+      <button id="addQ">＋ প্রশ্ন যোগ</button>
+      <div class="grid3">
+        <button class="toolBtn" id="addCreative"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span>সৃজনশীল</button>
+        <button class="toolBtn" id="toggleSet"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke-dasharray="3.5 3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>সেট</button>
+        <button class="toolBtn" id="addSheet"><span class="ti">＋</span>শীট</button>
+        <button class="toolBtn" id="addSection"><span class="ti">H</span>বিভাগ</button>
+        <button class="toolBtn" id="addOmr"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke-dasharray="3.5 3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></span>OMR শীট</button>
+        <button class="toolBtn" id="addInstr"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>লেখা</button>
+      </div>
+      <div class="menuWrap" style="margin-top:9px;width:calc((100% - 18px)/3)">
+        <button class="toolBtn" id="subStyleBtn" style="width:100%"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></span><span id="subStyleLab">ক. খ. গ.</span><span class="dd">⌄</span></button>
+        <div class="menu" id="subMenu"></div>
+      </div>
+      <p class="subLabel">গণিত ও চিহ্ন</p>
+      <div class="grid2">
+        <button class="toolBtn" id="addFrac"><span class="ti"><span class="frac" style="font-size:12px"><span class="num">a</span><span class="den">b</span></span></span>ভগ্নাংশ / √</button>
+        <div class="menuWrap">
+          <button class="toolBtn" id="symBtn" style="width:100%"><span class="ti">Ω</span>চিহ্ন<span class="dd">⌄</span></button>
+          <div class="menu" id="symMenu"><div class="palette" id="symPal"></div></div>
+        </div>
+        <button class="toolBtn" id="addBlank"><span class="ti">····</span>শূন্যস্থান</button>
+        <div class="menuWrap">
+          <button class="toolBtn" id="shapeBtn" style="width:100%"><span class="ti">→</span>অ্যারো ও আকার<span class="dd">⌄</span></button>
+          <div class="menu" id="shapeMenu"><div class="palette" id="shapePal"></div></div>
+        </div>
+      </div>
+      <p class="subLabel">টেবিল ও ছবি</p>
+      <div class="grid3">
+        <button class="toolBtn" id="addTable"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.2 4.5v15M14.8 4.5v15"/></svg></span>টেবিল</button>
+        <button class="toolBtn" id="addTextBox"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10.5h10M7 14h6"/></svg></span>টেক্সট বক্স</button>
+        <button class="toolBtn" id="addImage"><span class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 18 5-5 3.5 3.5L17 13l2 2"/></svg></span>ছবি</button>
+      </div>
+      <input type="file" id="imgFile" accept="image/*" hidden>
+    </div>
+  </section>
+
+  <!-- লেখা -->
+  <section class="sec" id="secText">
+    <button class="secHead"><span class="ic y">T</span>লেখা<span class="chev">⌄</span></button>
+    <div class="secBody">
+      <select class="full" id="fontSel" aria-label="পুরো পেপারের ফন্ট">
+        <option value="'SolaimanLipi','Hind Siliguri',sans-serif">SolaimanLipi (সোলাইমানলিপি)</option>
+        <option value="'Siyam Rupali','Hind Siliguri',sans-serif">Siyam Rupali (সিয়াম রূপালী)</option>
+        <option value="'Nikosh','Hind Siliguri',sans-serif">Nikosh (নিকোষ)</option>
+        <option value="'Tiro Bangla',serif">Tiro Bangla (টিরো বাংলা)</option>
+        <option value="'Noto Sans Bengali',sans-serif">Noto Sans Bengali</option>
+        <option value="'Hind Siliguri',sans-serif">Hind Siliguri (হিন্দ শিলিগুড়ি)</option>
+        <option value="'Times New Roman',serif">Times New Roman</option>
+        <option value="Arial,sans-serif">Arial</option>
+      </select>
+      <select class="full" id="baseSizeSel" aria-label="মূল মাপ"></select>
+      <div class="menuWrap">
+        <button class="wideBtn" id="headerBtn">H&nbsp; হেডার ⌄</button>
+        <div class="menu" id="headerMenu">
+          <button data-h="30">বড় শিরোনাম</button>
+          <button data-h="24">মাঝারি শিরোনাম</button>
+          <button data-h="19">ছোট শিরোনাম</button>
+          <button data-h="16">সাধারণ লেখা</button>
+        </div>
+      </div>
+      <p class="subLabel">নির্বাচিত লেখা</p>
+      <div class="fmtRow">
+        <button data-fmt="bold" title="বোল্ড"><b>B</b></button>
+        <button data-fmt="italic" title="ইটালিক"><i>I</i></button>
+        <button data-fmt="underline" title="আন্ডারলাইন"><u>U</u></button>
+        <button data-fmt="superscript" title="সুপারস্ক্রিপ্ট">x²</button>
+        <button data-fmt="subscript" title="সাবস্ক্রিপ্ট">x₂</button>
+      </div>
+      <p class="subLabel">তোমার সিলেক্ট করা লেখার মাপঃ</p>
+      <div class="row2">
+        <select class="full" id="selSizeSel" aria-label="সিলেক্ট করা লেখার মাপ"></select>
+        <select class="full" id="selFontSel" aria-label="সিলেক্ট করা লেখার ফন্ট">
+          <option value="">ফন্ট বাছুন</option>
+          <option value="'SolaimanLipi','Hind Siliguri',sans-serif">SolaimanLipi</option>
+          <option value="'Siyam Rupali','Hind Siliguri',sans-serif">Siyam Rupali</option>
+          <option value="'Nikosh','Hind Siliguri',sans-serif">Nikosh</option>
+          <option value="'Tiro Bangla',serif">Tiro Bangla</option>
+          <option value="'Noto Sans Bengali',sans-serif">Noto Sans Bengali</option>
+          <option value="'Hind Siliguri',sans-serif">Hind Siliguri</option>
+          <option value="'Times New Roman',serif">Times New Roman</option>
+          <option value="Arial,sans-serif">Arial</option>
+        </select>
+      </div>
+      <p class="subLabel">লাইনের ফাঁক</p>
+      <select class="full" id="lineSpacingSel">
+        <option value="1.3">ঘন (১.৩)</option>
+        <option value="1.55" selected>সাধারণ (১.৫৫)</option>
+        <option value="1.8">ফাঁকা (১.৮)</option>
+        <option value="2.1">বেশি ফাঁকা (২.১)</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- পেজ -->
+  <section class="sec" id="secPage">
+    <button class="secHead"><span class="ic b">▭</span>পেজ<span class="chev">⌄</span></button>
+    <div class="secBody">
+      <p class="subLabel" style="margin-top:2px">পেজের দিক</p>
+      <div class="seg" id="orientSeg" style="grid-template-columns:1fr 1fr">
+        <button data-v="portrait" class="on">লম্বালম্বি</button>
+        <button data-v="landscape">আড়াআড়ি</button>
+      </div>
+      <div class="sliderRow"><label>জুম</label><input type="range" id="zoomRange" min="35" max="140" value="100"><output id="zoomOut">১০০%</output></div>
+      <p class="subLabel">কলাম</p>
+      <div class="seg" id="colSeg">
+        <button data-v="1" class="on">১ কলাম</button>
+        <button data-v="2">২ কলাম</button>
+        <button data-v="3">৩ কলাম</button>
+      </div>
+      <div class="sliderRow"><label>মার্জিন</label><input type="range" id="marginRange" min="24" max="90" value="56"><output id="marginOut">৫৬</output></div>
+      <div class="sliderRow"><label>প্রশ্নের ফাঁক</label><input type="range" id="qGapRange" min="0" max="40" value="10"><output id="qGapOut">১০</output></div>
+      <div class="sliderRow"><label>লাইনের ফাঁক</label><input type="range" id="lineGapRange" min="110" max="220" value="155"><output id="lineGapOut">১.৫৫</output></div>
+    </div>
+  </section>
+
+  <!-- ফাইল -->
+  <section class="sec" id="secFile">
+    <button class="secHead"><span class="ic p">🗂</span>ফাইল<span class="chev">⌄</span></button>
+    <div class="secBody">
+      <div class="grid2">
+        <button class="toolBtn" id="newPaper"><span class="ti">🗎</span>নতুন পেপার</button>
+        <button class="toolBtn" id="examplePaper"><span class="ti">📋</span>উদাহরণ পেপার</button>
+        <button class="toolBtn" id="savedPapers"><span class="ti">💾</span>সেভ করা পেপার</button>
+        <button class="toolBtn" id="schoolTpl"><span class="ti">🏫</span>স্কুল টেমপ্লেট</button>
+        <button class="toolBtn" id="exportBtn"><span class="ti">⬇</span>এক্সপোর্ট</button>
+        <button class="toolBtn" id="importBtn"><span class="ti">⬆</span>ইমপোর্ট</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <p class="subLabel">প্রিন্ট অপশন</p>
+      <label class="chk"><input type="checkbox" id="optPageNum"> পৃষ্ঠা নম্বর</label>
+      <label class="chk"><input type="checkbox" id="optFooter"> ফুটার লেখা</label>
+      <input class="full" id="footerText" placeholder="ফুটারে যা লিখবেন…" style="display:none">
+      <label class="chk"><input type="checkbox" id="optWatermark"> ওয়াটারমার্ক</label>
+      <input class="full" id="watermarkText" placeholder="ওয়াটারমার্ক লেখা (যেমন: বিদ্যালয়ের নাম)" style="display:none">
+      <label class="chk"><input type="checkbox" id="optNameRoll"> নাম / রোল / বিভাগের লাইন</label>
+      <p class="subLabel">পেপারের ভাষা</p>
+      <select class="full" id="langSel">
+        <option value="bn">বাংলা (১। ২। ৩।)</option>
+        <option value="en">English (1. 2. 3.)</option>
+        <option value="math">গণিত ((১) (২) (৩))</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="optInstr" checked> নির্দেশনা দেখান</label>
+      <button class="wideBtn" id="resetDefaults" style="margin-top:10px">↺ ডিফল্ট সেটিংসে ফিরুন</button>
+    </div>
+  </section>
+</aside>
+
+<main id="workspace">
+<div id="helpCard" role="dialog" aria-label="কিভাবে ব্যবহার করবেন">
+  <button id="helpClose" aria-label="বন্ধ করুন">✕</button>
+  <h2>কিভাবে ব্যবহার করবেন</h2>
+  <ol>
+    <li>নিচের A4 পেপারে যেকোনো ঘরে ক্লিক করে সরাসরি লিখুন। শিরোনামে Enter চাপলে নতুন লাইন হবে।</li>
+    <li><b>＋ প্রশ্ন</b> চাপুন। প্রশ্ন লিখুন, ডানদিকের ছোট ঘরে নম্বর দিন (যেমন ১০ বা ১ বয়স ১০ = ১০)। English পেপারে নম্বর ইংরেজি সংখ্যায় দেখাবে।</li>
+    <li>উপ-প্রশ্ন (ক. খ. গ.), টেবিল, ভগ্নাংশ লাগলে প্রশ্নের ভেতরে ক্লিক করে উপরের বোতাম চাপুন।</li>
+    <li>পেজ ঘরে লম্বা/আড়াআড়ি ও ফাঁক বদলান। “কলাম” মেনু থেকে ১ কলাম, শিরোনামসহ শিরোনাম ছাড়া ২ কলাম বাছা যায়। প্রতি পেজ আলাদা পাতা হিসেবে দেখায়।</li>
+    <li>পেপারের ভাষা বদলালে লেবেল, নম্বর ও ইঙ্গিত লেখা সেই ভাষায় বদলে যায়। আপনি যা লিখবেন তা যেকোনো ভাষায় হতে পারে।</li>
+    <li>প্রশ্নের নম্বরে (১।) ক্লিক করে একাধিক প্রশ্ন বাছা যায়।</li>
+    <li>🖼 <b>ছবি</b> চাপলে কম্পিউটার থেকে ছবি বাছা যায়। ছবিটি পেপারে টেনে যেকোনো জায়গায় নেওয়া যায়। ছবিতে ক্লিক করলে বড়-ছোট ও সরানোর বোতাম আসে।</li>
+    <li>টেবিলের ঘরগুলো মাউস দিয়ে টেনে বাছলে “ঘর মেলান” কাজ করবে। ঘরের ডান বা নিচের দাগ টেনে কলাম বা সারি বড় করা যায়।</li>
+    <li>শেষে 🖨 <b>PDF / প্রিন্ট</b> চেপে PDF হিসেবে সেভ করুন।</li>
+  </ol>
+  <button class="linkBtn" id="helpExample">📄 উদাহরণ পেপার দেখুন</button>
+</div>
+  <div id="sheetScale">
+    <div id="sheet">
+      <div id="watermark"><span id="watermarkSpan"></span></div>
+      <div id="paperHeader">
+        <div class="hSchool" contenteditable data-hfield="school" data-ph="স্কুলের নাম লিখুন"></div>
+        <div class="hAddr" contenteditable data-hfield="address" data-ph="ঠিকানা লিখুন"></div>
+        <div class="hExam" contenteditable data-hfield="exam" data-ph="পরীক্ষার নাম লিখুন, যেমন: অর্ধবার্ষিক পরীক্ষা, ২০২৬"></div>
+        <div class="hMeta">
+          <span><span data-lab="cls">শ্রেণি</span> : <span contenteditable data-hfield="cls" data-ph="শ্রেণি"></span></span>
+          <span><span data-lab="sub">বিষয়</span> : <span contenteditable data-hfield="subject" data-ph="বিষয়"></span></span>
+        </div>
+        <div class="hRow">
+          <span><span data-lab="time">সময়</span> : <span contenteditable data-hfield="time" data-ph="সময়"></span></span>
+          <span><span data-lab="full">পূর্ণমান</span> : <span contenteditable data-hfield="fullMarks" data-ph="মোট"></span></span>
+        </div>
+        <div class="hRule"></div>
+        <div class="setWrap" id="setWrap" style="display:none"><span id="setLabel" contenteditable data-hfield="setLabel">সেট-ক</span></div>
+        <div id="nameRoll" style="display:none"><span>নাম : </span><span>রোল : </span><span>বিভাগ : </span></div>
+      </div>
+      <div id="blocks"></div>
+      <div class="pageEdge"></div>
+      <div id="sheetFooter" style="display:none"><span id="footerSpan"></span><span id="pageNumSpan"></span></div>
+    </div>
+  </div>
+  <p class="sheetNote">ধূসর রেখাটি মোটামুটি পৃষ্ঠার সীমা দেখায়। প্রিন্টের সময় সামান্য ভিন্ন হতে পারে।</p>
+</main>
+</div>
+
+<div id="ctxBar">
+  <button data-act="up" title="উপরে নিন">↑</button>
+  <button data-act="down" title="নিচে নিন">↓</button>
+  <button data-act="dup" title="কপি করুন">⧉</button>
+  <button data-act="gapMinus" title="ফাঁক কমান">−</button>
+  <button data-act="gapPlus" title="ফাঁক বাড়ান">＋</button>
+  <button data-act="align" title="অ্যালাইনমেন্ট বদলান">⇤</button>
+  <button data-act="merge" id="mergeBtn" title="ঘর মেলান" style="display:none;font-size:13px">ঘর মেলান</button>
+  <button data-act="del" title="মুছে ফেলুন">🗑</button>
+</div>
+
+<button id="helpBtn" aria-label="সাহায্য">?</button>
+
+<div id="modalBack"><div id="modal"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+var BN="০১২৩৪৫৬৭৮৯";
+function toBn(n){return String(n).replace(/[0-9]/g,function(d){return BN[+d]})}
+function toEn(s){return String(s||"").replace(/[০-৯]/g,function(d){return BN.indexOf(d)})}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+var SUB_STYLES=[
+ {id:"bn",label:"ক. খ. গ.",items:["ক.","খ.","গ.","ঘ.","ঙ.","চ.","ছ.","জ."]},
+ {id:"bnB",label:"(ক) (খ) (গ) (ঘ)",items:["(ক)","(খ)","(গ)","(ঘ)","(ঙ)","(চ)","(ছ)","(জ)"]},
+ {id:"roman",label:"i. ii. iii.",items:["i.","ii.","iii.","iv.","v.","vi.","vii.","viii."]},
+ {id:"romanB",label:"(i) (ii) (iii)",items:["(i)","(ii)","(iii)","(iv)","(v)","(vi)","(vii)","(viii)"]},
+ {id:"bnNum",label:"১. ২. ৩.",items:["১.","২.","৩.","৪.","৫.","৬.","৭.","৮."]},
+ {id:"bnNumB",label:"(১) (২) (৩)",items:["(১)","(২)","(৩)","(৪)","(৫)","(৬)","(৭)","(৮)"]},
+ {id:"en",label:"a. b. c. d.",items:["a.","b.","c.","d.","e.","f.","g.","h."]},
+ {id:"enB",label:"(a) (b) (c) (d)",items:["(a)","(b)","(c)","(d)","(e)","(f)","(g)","(h)"]}
+];
+function defaultSettings(){return{font:"'SolaimanLipi','Hind Siliguri',sans-serif",baseSize:16,lineSpacing:1.55,orientation:"portrait",zoom:100,columns:1,margin:56,qGap:10,lang:"bn",showSet:false,pageNum:false,footer:false,footerText:"",watermark:false,watermarkText:"",nameRoll:false,showInstr:true,subStyle:"bn"}}
+function blankPaper(){return{header:{school:"",address:"",exam:"",cls:"",subject:"",time:"",fullMarks:"",setLabel:"সেট-ক"},
+ blocks:[{id:uid(),type:"question",html:"",marks:"",subs:[],options:[],align:"left",gap:0}],settings:defaultSettings()}}
+var state=blankPaper();
+var selectedId=null,lastFocus=null,multiSel={},cellSel=null,savedPapers=[],schoolTpls=[
+ {name:"নমুনা উচ্চ বিদ্যালয়",school:"নমুনা উচ্চ বিদ্যালয়",address:"সদর, জেলা",exam:"অর্ধবার্ষিক পরীক্ষা, ২০২৬",cls:"অষ্টম",subject:"বাংলা"},
+ {name:"নমুনা মাদ্রাসা",school:"নমুনা দাখিল মাদ্রাসা",address:"উপজেলা সদর",exam:"বার্ষিক পরীক্ষা, ২০২৬",cls:"দশম",subject:"গণিত"}
+];
+
+/* ---------- persistent storage (localStorage) ---------- */
+var LS_AUTO="qpm_autosave_v1",LS_SAVED="qpm_saved_papers_v1",LS_TPL="qpm_school_templates_v1";
+var restoredAutosave=false,storageWarned=false;
+function lsGet(key){try{var v=localStorage.getItem(key);return v?JSON.parse(v):null}catch(e){return null}}
+function lsSet(key,val){
+ try{localStorage.setItem(key,JSON.stringify(val));return true}
+ catch(e){
+  if(!storageWarned){storageWarned=true;
+   setTimeout(function(){toast("ব্রাউজারের সেভ জায়গা ভরে গেছে — বড় ছবি সরান বা এক্সপোর্ট করে রাখুন")},300)}
+  return false;
+ }
+}
+function validPaper(p){return !!(p&&p.header&&Array.isArray(p.blocks)&&p.blocks.length)}
+function normalizePaper(p){p.settings=Object.assign(defaultSettings(),p.settings||{});return p}
+(function restoreStorage(){
+ var auto=lsGet(LS_AUTO);
+ if(validPaper(auto)){state=normalizePaper(auto);restoredAutosave=true}
+ var saved=lsGet(LS_SAVED);
+ if(Array.isArray(saved))savedPapers=saved.filter(function(p){return p&&p.name&&typeof p.data==="string"});
+ var tpls=lsGet(LS_TPL);
+ if(Array.isArray(tpls)&&tpls.length)schoolTpls=tpls;
+})();
+var autosaveTimer=null;
+function saveAutosave(){lsSet(LS_AUTO,state)}
+function autosaveSoon(){clearTimeout(autosaveTimer);autosaveTimer=setTimeout(saveAutosave,500)}
+function persistSaved(){lsSet(LS_SAVED,savedPapers)}
+function persistTpls(){lsSet(LS_TPL,schoolTpls)}
+window.addEventListener("beforeunload",saveAutosave);
+
+/* ---------- history ---------- */
+var hist=[],histIdx=-1,histTimer=null;
+function snapshot(){return JSON.stringify(state)}
+function pushHist(){autosaveSoon();var s=snapshot();if(hist[histIdx]===s)return;hist=hist.slice(0,histIdx+1);hist.push(s);if(hist.length>80)hist.shift();histIdx=hist.length-1;updUndo()}
+function pushHistSoon(){clearTimeout(histTimer);histTimer=setTimeout(pushHist,700)}
+function updUndo(){$("#undoBtn").disabled=histIdx<=0;$("#redoBtn").disabled=histIdx>=hist.length-1}
+function restore(s){state=JSON.parse(s);selectedId=null;syncControls();renderAll()}
+function undo(){if(histIdx>0){histIdx--;restore(hist[histIdx]);updUndo()}}
+function redo(){if(histIdx<hist.length-1){histIdx++;restore(hist[histIdx]);updUndo()}}
+
+/* ---------- numbering / counters ---------- */
+function qLabel(n){var l=state.settings.lang;if(l==="en")return n+".";if(l==="math")return "("+toBn(n)+")";return toBn(n)+"।"}
+function fmtNum(n){return state.settings.lang==="en"?String(n):toBn(n)}
+function parseMarks(m){var s=toEn(m||"");var parts=s.split(/[x×*]/i);var v=parseFloat(parts[0]);if(isNaN(v))return 0;if(parts[1]){var w=parseFloat(parts[1]);if(!isNaN(w))v=v*w}return v}
+function updCounters(){
+ var qs=state.blocks.filter(function(b){return b.type==="question"||b.type==="creative"});
+ var sum=0;qs.forEach(function(b){sum+=parseMarks(b.marks);(b.subs||[]).forEach(function(s){sum+=parseMarks(s.marks)})});
+ $("#qCount").textContent=fmtNum(qs.length)+(state.settings.lang==="en"?"":"টি");
+ $("#marksSum").textContent=String(Math.round(sum*100)/100);
+ var n=0;$$("#blocks .block").forEach(function(el){var b=blockById(el.dataset.id);if(b&&(b.type==="question"||b.type==="creative")){n++;var lab=el.querySelector(".qNum");if(lab)lab.textContent=qLabel(n)}});
+}
+function blockById(id){return state.blocks.filter(function(b){return b.id===id})[0]}
+
+/* ---------- render ---------- */
+function subLabel(styleId,i){var st=SUB_STYLES.filter(function(s){return s.id===styleId})[0]||SUB_STYLES[0];return st.items[i]||(i+1)+"."}
+function blockHTML(b){
+ var inner="";
+ if(b.type==="question"||b.type==="creative"){
+  inner='<div class="qRow"><span class="qNum" title="প্রশ্ন বাছুন"></span><div class="qBody">'
+   +'<div contenteditable data-f="html" data-ph="'+(b.type==="creative"?"উদ্দীপক লিখুন…":"এখানে প্রশ্ন লিখুন…")+'">'+(b.html||"")+'</div>';
+  (b.subs||[]).forEach(function(s,i){
+   inner+='<div class="subRow"><span class="subLab">'+subLabel(b.subStyle||state.settings.subStyle,i)+'</span>'
+    +'<div style="flex:1" contenteditable data-sub="'+i+'" data-ph="উপ-প্রশ্ন লিখুন…">'+(s.html||"")+'</div>'
+    +'<span class="qMarks"><span contenteditable data-submarks="'+i+'" data-ph="নম্বর">'+esc(s.marks||"")+'</span></span></div>';
+  });
+  if(b.options&&b.options.length){
+   inner+='<div class="optGrid">';
+   b.options.forEach(function(o,i){inner+='<div class="optRow"><span class="subLab">'+subLabel(b.optStyle||"bn",i)+'</span><div style="flex:1" contenteditable data-opt="'+i+'" data-ph="অপশন লিখুন">'+(o||"")+'</div></div>'});
+   inner+='</div>';
+  }
+  inner+='</div><span class="qMarks"><span contenteditable data-f="marks" data-ph="নম্বর">'+esc(b.marks||"")+'</span></span></div>';
+ }else if(b.type==="section"){
+  inner='<div class="secBlock" contenteditable data-f="html" data-ph="বিভাগের নাম লিখুন (যেমন: ক বিভাগ)">'+(b.html||"")+'</div>';
+ }else if(b.type==="instruction"){
+  inner='<div class="instrBlock" contenteditable data-f="html" data-ph="নির্দেশনা লিখুন…">'+(b.html||"")+'</div>';
+ }else if(b.type==="textbox"){
+  inner='<div class="textBox" contenteditable data-f="html" data-ph="টেক্সট বক্সে লিখুন…">'+(b.html||"")+'</div>';
+ }else if(b.type==="table"){
+  inner='<table class="qTable">';
+  if(b.colW&&b.colW.length){inner+="<colgroup>";b.colW.forEach(function(w){inner+='<col style="width:'+(w||"auto")+'px">'});inner+="</colgroup>"}
+  inner+="<tbody>";
+  b.cells.forEach(function(row,r){inner+="<tr>";row.forEach(function(c,ci){
+   var o=(c&&typeof c==="object")?c:{html:c||""};
+   if(o.hide)return;
+   inner+='<td contenteditable data-cell="'+r+"_"+ci+'" data-ph=""'+(o.cs>1?' colspan="'+o.cs+'"':"")+(o.rs>1?' rowspan="'+o.rs+'"':"")+">"+(o.html||"")+"</td>"});inner+="</tr>"});
+  inner+="</tbody></table>";
+ }else if(b.type==="image"){
+  inner='<div class="imgBlock"><img draggable="true" data-imgblock="'+b.id+'" src="'+b.src+'" alt="প্রশ্নের ছবি" style="width:'+(b.w||320)+'px"></div>'
+   +(b.caption!==undefined?'<div style="text-align:center" contenteditable data-f="caption" data-ph="ছবির ক্যাপশন (ঐচ্ছিক)">'+(b.caption||"")+"</div>":"");
+ }else if(b.type==="omr"){
+  inner=omrHTML(b);
+ }else if(b.type==="sheet"){
+  inner='<div class="pageEdge" style="margin:10px 0"></div><div style="text-align:center;font-weight:700" contenteditable data-f="html" data-ph="নতুন শীটের শিরোনাম">'+(b.html||"")+"</div>";
+ }
+ return '<div class="block'+(b.id===selectedId?" sel":"")+(multiSel[b.id]?" msel":"")+'" data-id="'+b.id+'" style="margin-bottom:'+(state.settings.qGap+(b.gap||0))+'px;text-align:'+(b.align||"left")+'">'
+  +'<button class="blockAdd" data-addafter="'+b.id+'" title="এর পরে প্রশ্ন যোগ করুন" aria-label="এর পরে প্রশ্ন যোগ করুন">＋</button>'+inner+"</div>";
+}
+function bubbles(n,labels){var h='<div class="bubbles">';for(var i=0;i<n;i++)h+='<span class="bubble">'+(labels?labels[i%labels.length]:fmtNum(i%10))+"</span>";return h+"</div>"}
+function omrHTML(b){
+ var h='<div class="omrBox"><div style="text-align:center;font-weight:700;font-size:1.1em" contenteditable data-f="html" data-ph="OMR শীট">'+(b.html||"OMR উত্তরপত্র")+"</div>";
+ h+='<div class="omrTop"><div class="omrField"><b>রোল নম্বর</b>'+bubbles(b.roll||6)+'</div><div class="omrField"><b>রেজিস্ট্রেশন নম্বর</b>'+bubbles(b.reg||10)+'</div><div class="omrField"><b>সেট কোড</b>'+bubbles(4,["ক","খ","গ","ঘ"])+"</div></div>";
+ h+='<div class="omrGrid">';
+ var labs=["ক","খ","গ","ঘ","ঙ"];
+ for(var q=1;q<=(b.q||30);q++){h+='<div class="omrQ"><span class="qn">'+fmtNum(q)+'.</span>';for(var o=0;o<(b.opt||4);o++)h+='<span class="bubble">'+labs[o]+"</span>";h+="</div>"}
+ return h+"</div></div>";
+}
+function renderBlocks(){$("#blocks").innerHTML=state.blocks.map(blockHTML).join("");updCounters();placeCtx()}
+function renderHeader(){
+ $$("[data-hfield]").forEach(function(el){var v=state.header[el.dataset.hfield]||"";if(el.innerHTML!==v)el.innerHTML=v});
+ var en=state.settings.lang==="en";
+ var labs=en?{cls:"Class",sub:"Subject",time:"Time",full:"Full Marks"}:{cls:"শ্রেণি",sub:"বিষয়",time:"সময়",full:"পূর্ণমান"};
+ Object.keys(labs).forEach(function(k){var el=document.querySelector('[data-lab="'+k+'"]');if(el)el.textContent=labs[k]});
+ $("#setWrap").style.display=state.settings.showSet?"block":"none";
+ $("#nameRoll").style.display=state.settings.nameRoll?"flex":"none";
+}
+function applySettings(){
+ var s=state.settings,sheet=$("#sheet"),scale=$("#sheetScale");
+ sheet.style.fontFamily=s.font;sheet.style.fontSize=s.baseSize+"px";sheet.style.lineHeight=s.lineSpacing;
+ sheet.style.padding=Math.round(s.margin*0.68)+"px "+s.margin+"px 64px";
+ sheet.classList.toggle("land",s.orientation==="landscape");scale.classList.toggle("land",s.orientation==="landscape");
+ $("#pageStyle").textContent="@page{size:A4 "+s.orientation+";margin:0}";
+ $("#blocks").style.columnCount=s.columns;
+ var z=s.zoom/100;scale.style.transform="scale("+z+")";
+ scale.style.width=((s.orientation==="landscape"?1123:794)*z)+"px";
+ scale.style.height=(sheet.offsetHeight*z+10)+"px";
+ $("#watermark").style.display=s.watermark?"grid":"none";
+ $("#watermarkSpan").textContent=s.watermarkText||state.header.school||"";
+ var showFoot=s.footer||s.pageNum;
+ $("#sheetFooter").style.display=showFoot?"flex":"none";
+ $("#sheetFooter").style.left=s.margin+"px";$("#sheetFooter").style.right=s.margin+"px";
+ $("#footerSpan").textContent=s.footer?s.footerText:"";
+ $("#pageNumSpan").textContent=s.pageNum?(state.settings.lang==="en"?"Page 1":"পৃষ্ঠা ১"):"";
+ $("#helpBtn").style.display=s.showInstr?"block":"none";
+ if(!s.showInstr)$("#helpCard").classList.remove("open");
+ $("#toggleSet").classList.toggle("on",s.showSet);
+}
+function renderAll(){renderHeader();renderBlocks();applySettings();requestAnimationFrame(applySettings)}
+
+/* ---------- selection / contextual bar ---------- */
+function selectBlock(id){selectedId=id;$$("#blocks .block").forEach(function(el){el.classList.toggle("sel",el.dataset.id===id)});placeCtx()}
+function placeCtx(){
+ var bar=$("#ctxBar");var el=selectedId?document.querySelector('.block[data-id="'+selectedId+'"]'):null;
+ if(!el){bar.style.display="none";return}
+ var r=el.getBoundingClientRect();
+ bar.style.display="flex";bar.style.left=Math.max(8,Math.min(window.innerWidth-330,r.left))+"px";
+ bar.style.top=Math.max(64,r.top-46)+"px";
+}
+window.addEventListener("scroll",placeCtx,true);window.addEventListener("resize",placeCtx);
+$("#ctxBar").addEventListener("click",function(e){
+ var btn=e.target.closest("button");if(!btn||!selectedId)return;
+ var i=state.blocks.findIndex(function(b){return b.id===selectedId});if(i<0)return;var b=state.blocks[i];
+ var act=btn.dataset.act;
+ if(act==="up"&&i>0){state.blocks.splice(i,1);state.blocks.splice(i-1,0,b)}
+ else if(act==="down"&&i<state.blocks.length-1){state.blocks.splice(i,1);state.blocks.splice(i+1,0,b)}
+ else if(act==="dup"){var ids=Object.keys(multiSel).length>1?state.blocks.filter(function(x){return multiSel[x.id]}).map(function(x){return x.id}):[b.id];
+   var at=i;ids.forEach(function(id){var src=blockById(id);var c=JSON.parse(JSON.stringify(src));c.id=uid();state.blocks.splice(++at,0,c);selectedId=c.id});multiSel={}}
+ else if(act==="del"){var delIds=Object.keys(multiSel).length>1?multiSel:{[b.id]:1};
+   state.blocks=state.blocks.filter(function(x){return !delIds[x.id]});selectedId=null;multiSel={};
+   if(!state.blocks.length)state.blocks.push({id:uid(),type:"question",html:"",marks:"",subs:[],options:[]})}
+ else if(act==="merge"){mergeCells(b)}
+ else if(act==="gapPlus"){if(b.type==="image")b.w=Math.min(680,(b.w||320)+40);else b.gap=(b.gap||0)+8}
+ else if(act==="gapMinus"){if(b.type==="image")b.w=Math.max(80,(b.w||320)-40);else b.gap=Math.max(-state.settings.qGap,(b.gap||0)-8)}
+ else if(act==="align"){var order=["left","center","right","justify"];b.align=order[(order.indexOf(b.align||"left")+1)%4];toast("অ্যালাইনমেন্ট: "+({left:"বামে",center:"মাঝে",right:"ডানে",justify:"জাস্টিফাই"}[b.align]))}
+ renderBlocks();applySettings();pushHist();
+});
+
+/* ---------- editing events ---------- */
+document.addEventListener("focusin",function(e){
+ if(e.target.isContentEditable){lastFocus=e.target;
+  var blk=e.target.closest(".block");if(blk)selectBlock(blk.dataset.id);}
+});
+document.addEventListener("input",function(e){
+ var t=e.target;if(!t.isContentEditable)return;
+ var hf=t.dataset.hfield;
+ if(hf){state.header[hf]=t.innerHTML;if(hf==="school")applySettings()}
+ var blkEl=t.closest(".block");
+ if(blkEl){var b=blockById(blkEl.dataset.id);if(b){
+   if(t.dataset.f)b[t.dataset.f]=t.dataset.f==="marks"?t.textContent.trim():t.innerHTML;
+   if(t.dataset.sub!==undefined)b.subs[+t.dataset.sub].html=t.innerHTML;
+   if(t.dataset.submarks!==undefined)b.subs[+t.dataset.submarks].marks=t.textContent.trim();
+   if(t.dataset.opt!==undefined)b.options[+t.dataset.opt]=t.innerHTML;
+   if(t.dataset.cell){var p=t.dataset.cell.split("_");var cur=b.cells[+p[0]][+p[1]];
+     if(cur&&typeof cur==="object")cur.html=t.innerHTML;else b.cells[+p[0]][+p[1]]=t.innerHTML}
+ }}
+ updCounters();autosaveSoon();pushHistSoon();
+});
+$("#blocks").addEventListener("click",function(e){
+ var add=e.target.closest("[data-addafter]");
+ if(add){selectedId=add.dataset.addafter;
+  addBlock({id:uid(),type:"question",html:"",marks:"",subs:[],options:[],align:"left",gap:0});return}
+ var blk=e.target.closest(".block");if(!blk)return;
+ if(e.target.closest(".qNum")){
+  if(multiSel[blk.dataset.id])delete multiSel[blk.dataset.id];else multiSel[blk.dataset.id]=1;
+  blk.classList.toggle("msel",!!multiSel[blk.dataset.id]);
+  var n=Object.keys(multiSel).length;
+  if(n)toast(toBn(n)+"টি প্রশ্ন বাছা হয়েছে — কপি/মোছা সবগুলোতে কাজ করবে");
+ }
+ selectBlock(blk.dataset.id);
+});
+/* table: drag-select cells, merge, column resize */
+function cellPos(td){var p=td.dataset.cell.split("_");return{r:+p[0],c:+p[1]}}
+function paintCellSel(){
+ $$("#blocks td.cellSel").forEach(function(td){td.classList.remove("cellSel")});
+ var mb=$("#mergeBtn");if(mb)mb.style.display="none";
+ if(!cellSel)return;
+ var blk=document.querySelector('.block[data-id="'+cellSel.id+'"]');if(!blk)return;
+ blk.querySelectorAll("td").forEach(function(td){var q=cellPos(td);
+  if(q.r>=cellSel.r1&&q.r<=cellSel.r2&&q.c>=cellSel.c1&&q.c<=cellSel.c2)td.classList.add("cellSel")});
+ if(mb&&(cellSel.r2>cellSel.r1||cellSel.c2>cellSel.c1))mb.style.display="";
+}
+function mergeCells(b){
+ if(!cellSel||cellSel.id!==b.id){toast("আগে টেবিলের ঘর টেনে বাছুন");return}
+ var texts=[];
+ for(var r=cellSel.r1;r<=cellSel.r2;r++)for(var c=cellSel.c1;c<=cellSel.c2;c++){
+  var cur=b.cells[r]&&b.cells[r][c];var h=(cur&&typeof cur==="object")?cur.html:(cur||"");
+  if(h&&h.replace(/<[^>]*>/g,"").trim())texts.push(h);
+  b.cells[r][c]={html:"",hide:!(r===cellSel.r1&&c===cellSel.c1)};
+ }
+ b.cells[cellSel.r1][cellSel.c1]={html:texts.join(" "),cs:cellSel.c2-cellSel.c1+1,rs:cellSel.r2-cellSel.r1+1};
+ cellSel=null;renderBlocks();applySettings();pushHist();toast("ঘর মেলানো হয়েছে");
+}
+var cellDrag=null,colDrag=null;
+$("#blocks").addEventListener("mousedown",function(e){
+ var td=e.target.closest("td[data-cell]");if(!td)return;
+ var blk=td.closest(".block");var rect=td.getBoundingClientRect();
+ if(rect.right-e.clientX<7){ /* drag right edge: column width */
+  var b=blockById(blk.dataset.id);var q=cellPos(td);
+  b.colW=b.colW||[];colDrag={b:b,c:q.c,x:e.clientX,w:rect.width};e.preventDefault();return;
+ }
+ var q2=cellPos(td);
+ cellDrag={id:blk.dataset.id,r:q2.r,c:q2.c};
+ cellSel={id:blk.dataset.id,r1:q2.r,r2:q2.r,c1:q2.c,c2:q2.c};paintCellSel();
+});
+document.addEventListener("mousemove",function(e){
+ if(colDrag){colDrag.b.colW[colDrag.c]=Math.max(40,Math.round(colDrag.w+(e.clientX-colDrag.x)));
+  var blk=document.querySelector('.block[data-id="'+colDrag.b.id+'"]');
+  if(blk){var cols=blk.querySelectorAll("col");if(cols[colDrag.c])cols[colDrag.c].style.width=colDrag.b.colW[colDrag.c]+"px";
+   else{renderBlocks()}}return}
+ if(!cellDrag)return;
+ var td=document.elementFromPoint(e.clientX,e.clientY);
+ td=td&&td.closest?td.closest("td[data-cell]"):null;
+ if(!td||td.closest(".block").dataset.id!==cellDrag.id)return;
+ var q=cellPos(td);
+ cellSel={id:cellDrag.id,r1:Math.min(cellDrag.r,q.r),r2:Math.max(cellDrag.r,q.r),
+          c1:Math.min(cellDrag.c,q.c),c2:Math.max(cellDrag.c,q.c)};
+ paintCellSel();
+});
+document.addEventListener("mouseup",function(){
+ if(colDrag){colDrag=null;renderBlocks();applySettings();pushHist()}
+ cellDrag=null;
+});
+/* image drag to reorder */
+var dragImgId=null;
+$("#blocks").addEventListener("dragstart",function(e){
+ var img=e.target.closest("[data-imgblock]");if(!img)return;
+ dragImgId=img.dataset.imgblock;
+ try{e.dataTransfer.setData("text/plain",dragImgId);e.dataTransfer.effectAllowed="move"}catch(err){}
+});
+$("#blocks").addEventListener("dragover",function(e){if(dragImgId)e.preventDefault()});
+$("#blocks").addEventListener("drop",function(e){
+ if(!dragImgId)return;e.preventDefault();
+ var blk=e.target.closest(".block");var from=state.blocks.findIndex(function(x){return x.id===dragImgId});
+ if(blk&&from>=0&&blk.dataset.id!==dragImgId){
+  var moved=state.blocks.splice(from,1)[0];
+  var to=state.blocks.findIndex(function(x){return x.id===blk.dataset.id});
+  state.blocks.splice(to,0,moved);selectedId=moved.id;
+  renderBlocks();applySettings();pushHist();toast("ছবি সরানো হয়েছে");
+ }
+ dragImgId=null;
+});
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo()}
+ else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo()}
+});
+
+/* ---------- insert helpers ---------- */
+function addBlock(b,focusSel){
+ var i=selectedId?state.blocks.findIndex(function(x){return x.id===selectedId}):-1;
+ if(i>=0)state.blocks.splice(i+1,0,b);else state.blocks.push(b);
+ selectedId=b.id;renderBlocks();applySettings();pushHist();
+ var el=document.querySelector('.block[data-id="'+b.id+'"] '+(focusSel||"[contenteditable]"));
+ if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}
+ if(window.innerWidth<=860)$("#toolbar").classList.remove("open");
+}
+function insertHTMLAtCaret(html){
+ if(lastFocus&&document.contains(lastFocus)&&lastFocus.isContentEditable){
+  lastFocus.focus();document.execCommand("insertHTML",false,html);
+  lastFocus.dispatchEvent(new Event("input",{bubbles:true}));return true;
+ }
+ var b=blockById(selectedId)||state.blocks[state.blocks.length-1];
+ if(b&&b.html!==undefined){b.html=(b.html||"")+html;renderBlocks();pushHist();return true}
+ toast("আগে পেপারে ক্লিক করে জায়গা বাছুন");return false;
+}
+function targetQuestion(){
+ var b=blockById(selectedId);
+ if(b&&(b.type==="question"||b.type==="creative"))return b;
+ for(var i=state.blocks.length-1;i>=0;i--)if(state.blocks[i].type==="question"||state.blocks[i].type==="creative")return state.blocks[i];
+ return null;
+}
+
+/* ---------- toolbar: add ---------- */
+$("#addQ").onclick=function(){addBlock({id:uid(),type:"question",html:"",marks:"",subs:[],options:[],align:"left",gap:0})};
+$("#addCreative").onclick=function(){addBlock({id:uid(),type:"creative",html:"",marks:"",subStyle:"bn",subs:[{html:"",marks:"১"},{html:"",marks:"২"},{html:"",marks:"৩"},{html:"",marks:"৪"}],options:[],align:"left",gap:0})};
+$("#toggleSet").onclick=function(){state.settings.showSet=!state.settings.showSet;renderHeader();applySettings();pushHist();toast(state.settings.showSet?"সেট লেবেল যোগ হয়েছে":"সেট লেবেল সরানো হয়েছে")};
+$("#addSheet").onclick=function(){addBlock({id:uid(),type:"sheet",html:"",align:"left",gap:0})};
+$("#addSection").onclick=function(){addBlock({id:uid(),type:"section",html:"",align:"center",gap:0})};
+$("#addInstr").onclick=function(){addBlock({id:uid(),type:"instruction",html:"",align:"left",gap:0})};
+$("#addTextBox").onclick=function(){addBlock({id:uid(),type:"textbox",html:"",align:"left",gap:0})};
+$("#addBlank").onclick=function(){insertHTMLAtCaret('<span class="blank">&nbsp;</span> ')};
+$("#addFrac").onclick=function(){
+ openModal('<h2>ভগ্নাংশ / বর্গমূল</h2>'
+ +'<label class="fl">লব (উপরের অংশ)</label><input class="full" id="mNum" placeholder="যেমন: ৩x + ২">'
+ +'<label class="fl">হর (নিচের অংশ) — খালি রাখলে বর্গমূল হবে</label><input class="full" id="mDen" placeholder="যেমন: ৫">'
+ +'<div class="mRow"><button class="mCancel" id="mCancel">বাতিল</button><button class="mOk" id="mOk">যোগ করুন</button></div>');
+ $("#mNum").focus();
+ $("#mOk").onclick=function(){var n=$("#mNum").value.trim(),d=$("#mDen").value.trim();closeModal();
+  if(!n)return;
+  insertHTMLAtCaret(d?'<span class="frac"><span class="num">'+esc(n)+'</span><span class="den">'+esc(d)+"</span></span> ":'√<span style="text-decoration:overline">'+esc(n)+"</span> ")};
+ $("#mCancel").onclick=closeModal;
+};
+/* sub-question style menu */
+(function(){
+ var m=$("#subMenu");var h='<div class="mh">উপ-প্রশ্ন যোগ করুন</div>';
+ SUB_STYLES.forEach(function(s){h+='<button data-sub="'+s.id+'">'+s.label+"</button>"});
+ h+='<div class="mh">MCQ অপশন যোগ করুন (৪টি)</div>';
+ SUB_STYLES.forEach(function(s){h+='<button data-opt="'+s.id+'">'+s.label+"</button>"});
+ m.innerHTML=h;
+ m.addEventListener("click",function(e){
+  var btn=e.target.closest("button");if(!btn)return;m.classList.remove("open");
+  var q=targetQuestion();if(!q){toast("আগে একটি প্রশ্ন যোগ করুন");return}
+  selectedId=q.id;
+  if(btn.dataset.sub){q.subStyle=btn.dataset.sub;state.settings.subStyle=btn.dataset.sub;
+   $("#subStyleLab").textContent=SUB_STYLES.filter(function(s){return s.id===btn.dataset.sub})[0].label;
+   q.subs=q.subs||[];q.subs.push({html:"",marks:""});}
+  else{q.optStyle=btn.dataset.opt;q.options=["","","",""]}
+  renderBlocks();applySettings();pushHist();
+  var el=document.querySelector('.block[data-id="'+q.id+'"] [data-sub="'+(q.subs.length-1)+'"], .block[data-id="'+q.id+'"] [data-opt="0"]');
+  if(el)el.focus();
+ });
+})();
+/* palettes */
+function fillPalette(el,chars){el.innerHTML=chars.map(function(c){return "<button>"+c+"</button>"}).join("");
+ el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  insertHTMLAtCaret(esc(b.textContent));el.closest(".menu").classList.remove("open")});}
+fillPalette($("#symPal"),["π","θ","α","β","γ","Δ","Ω","∞","≠","≤","≥","≈","±","×","÷","√","∫","∑","°","∠","⊥","∥","∈","∉","∪","∩","∴","∵","→","←","↔","⇒","⇔","%","½","¼","¾","²","³","₁","₂"]);
+fillPalette($("#shapePal"),["→","←","↑","↓","↗","↘","⇒","⇐","⇑","⇓","△","▲","□","■","○","●","◇","◆","☆","★","⬠","⬡","⌒","∿","⎯","═","│","┼","╳","✓","✗"]);
+/* table */
+$("#addTable").onclick=function(){
+ openModal('<h2>টেবিল যোগ করুন</h2>'
+ +'<label class="fl">সারি (Row)</label><input class="full" id="mRows" type="number" min="1" max="20" value="3">'
+ +'<label class="fl">কলাম (Column)</label><input class="full" id="mCols" type="number" min="1" max="10" value="3">'
+ +'<div class="mRow"><button class="mCancel" id="mCancel">বাতিল</button><button class="mOk" id="mOk">টেবিল যোগ করুন</button></div>');
+ $("#mOk").onclick=function(){
+  var r=Math.max(1,Math.min(20,+$("#mRows").value||3)),c=Math.max(1,Math.min(10,+$("#mCols").value||3));
+  var cells=[];for(var i=0;i<r;i++){var row=[];for(var j=0;j<c;j++)row.push("");cells.push(row)}
+  closeModal();addBlock({id:uid(),type:"table",cells:cells,align:"left",gap:0},"td")};
+ $("#mCancel").onclick=closeModal;
+};
+/* OMR */
+$("#addOmr").onclick=function(){
+ openModal('<h2>OMR শীট</h2>'
+ +'<label class="fl">মোট প্রশ্ন</label><input class="full" id="mQ" type="number" min="5" max="100" value="30">'
+ +'<label class="fl">প্রতি প্রশ্নে অপশন</label><input class="full" id="mOpt" type="number" min="2" max="5" value="4">'
+ +'<label class="fl">রোল নম্বরের ঘর</label><input class="full" id="mRoll" type="number" min="1" max="12" value="6">'
+ +'<label class="fl">রেজিস্ট্রেশন নম্বরের ঘর</label><input class="full" id="mReg" type="number" min="1" max="15" value="10">'
+ +'<div class="mRow"><button class="mCancel" id="mCancel">বাতিল</button><button class="mOk" id="mOk">OMR শীট যোগ করুন</button></div>');
+ $("#mOk").onclick=function(){
+  var b={id:uid(),type:"omr",html:"OMR উত্তরপত্র",q:Math.max(5,Math.min(100,+$("#mQ").value||30)),
+   opt:Math.max(2,Math.min(5,+$("#mOpt").value||4)),roll:Math.max(1,Math.min(12,+$("#mRoll").value||6)),
+   reg:Math.max(1,Math.min(15,+$("#mReg").value||10)),align:"left",gap:0};
+  closeModal();addBlock(b)};
+ $("#mCancel").onclick=closeModal;
+};
+/* image */
+$("#addImage").onclick=function(){$("#imgFile").click()};
+$("#imgFile").addEventListener("change",function(){
+ var f=this.files[0];this.value="";if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){addBlock({id:uid(),type:"image",src:rd.result,w:320,caption:"",align:"center",gap:0})};
+ rd.readAsDataURL(f);
+});
+
+/* ---------- text formatting ---------- */
+$$(".fmtRow button").forEach(function(b){b.addEventListener("mousedown",function(e){e.preventDefault()});
+ b.onclick=function(){if(lastFocus)lastFocus.focus();document.execCommand(b.dataset.fmt,false,null);
+  if(lastFocus)lastFocus.dispatchEvent(new Event("input",{bubbles:true}))}});
+function wrapSelection(style){
+ var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed){toast("আগে লেখা সিলেক্ট করুন");return}
+ var range=sel.getRangeAt(0);
+ var host=range.commonAncestorContainer.nodeType===1?range.commonAncestorContainer:range.commonAncestorContainer.parentElement;
+ if(!host.closest("#sheet")){toast("পেপারের লেখা সিলেক্ট করুন");return}
+ var span=document.createElement("span");span.setAttribute("style",style);
+ try{range.surroundContents(span)}catch(err){span.appendChild(range.extractContents());range.insertNode(span)}
+ sel.removeAllRanges();
+ var ed=span.closest("[contenteditable]");if(ed)ed.dispatchEvent(new Event("input",{bubbles:true}));
+}
+$("#selSizeSel").onchange=function(){if(this.value)wrapSelection("font-size:"+this.value+"px");this.value=""};
+$("#selFontSel").onchange=function(){if(this.value)wrapSelection("font-family:"+this.value);this.value=""};
+$("#headerMenu").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;$("#headerMenu").classList.remove("open");
+ if(lastFocus&&document.contains(lastFocus)){lastFocus.style.fontSize=b.dataset.h+"px";toast("শিরোনামের মাপ বদলেছে")}
+ else toast("আগে শিরোনামে ক্লিক করুন");
+});
+
+/* ---------- menus generic ---------- */
+[["#subStyleBtn","#subMenu"],["#symBtn","#symMenu"],["#shapeBtn","#shapeMenu"],["#headerBtn","#headerMenu"]].forEach(function(p){
+ $(p[0]).onclick=function(e){e.stopPropagation();var m=$(p[1]);var was=m.classList.contains("open");
+  $$(".menu").forEach(function(x){x.classList.remove("open")});if(!was)m.classList.add("open")};
+});
+document.addEventListener("click",function(e){if(!e.target.closest(".menuWrap"))$$(".menu").forEach(function(x){x.classList.remove("open")})});
+$$(".secHead").forEach(function(h){h.onclick=function(){h.parentElement.classList.toggle("closed")}});
+$("#drawerBtn").onclick=function(){$("#toolbar").classList.toggle("open")};
+
+/* ---------- settings controls ---------- */
+function sizeOptions(sel,base){var h=base?'<option value="">মাপ বাছুন</option>':"";
+ [12,13,14,15,16,17,18,19,20,22,24,26,28,32,36].forEach(function(n){h+='<option value="'+n+'">'+(base?toBn(n):"মূল মাপ "+toBn(n))+"</option>"});sel.innerHTML=h}
+sizeOptions($("#baseSizeSel"));sizeOptions($("#selSizeSel"),true);
+$("#fontSel").onchange=function(){state.settings.font=this.value;applySettings();pushHist()};
+$("#baseSizeSel").onchange=function(){state.settings.baseSize=+this.value;applySettings();pushHist()};
+$("#lineSpacingSel").onchange=function(){state.settings.lineSpacing=+this.value;$("#lineGapRange").value=Math.round(this.value*100);$("#lineGapOut").textContent=toBn(this.value);applySettings();pushHist()};
+$("#orientSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ state.settings.orientation=b.dataset.v;syncSegs();renderAll();pushHist()});
+$("#colSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ state.settings.columns=+b.dataset.v;syncSegs();applySettings();pushHist()});
+function syncSegs(){
+ $$("#orientSeg button").forEach(function(b){b.classList.toggle("on",b.dataset.v===state.settings.orientation)});
+ $$("#colSeg button").forEach(function(b){b.classList.toggle("on",+b.dataset.v===state.settings.columns)});
+}
+function bindRange(id,outId,key,fmt,after){
+ $(id).addEventListener("input",function(){state.settings[key]=+this.value;$(outId).textContent=fmt(+this.value);applySettings();if(after)after()});
+ $(id).addEventListener("change",pushHist);
+}
+bindRange("#zoomRange","#zoomOut","zoom",function(v){return toBn(v)+"%"});
+bindRange("#marginRange","#marginOut","margin",function(v){return toBn(v)});
+bindRange("#qGapRange","#qGapOut","qGap",function(v){return toBn(v)},renderBlocks);
+$("#lineGapRange").addEventListener("input",function(){state.settings.lineSpacing=this.value/100;
+ $("#lineGapOut").textContent=toBn((this.value/100).toFixed(2));applySettings()});
+$("#lineGapRange").addEventListener("change",pushHist);
+$("#langSel").onchange=function(){state.settings.lang=this.value;renderAll();pushHist();
+ toast(this.value==="en"?"Paper language: English":"পেপারের ভাষা বদলেছে")};
+$("#optPageNum").onchange=function(){state.settings.pageNum=this.checked;applySettings();pushHist()};
+$("#optFooter").onchange=function(){state.settings.footer=this.checked;$("#footerText").style.display=this.checked?"block":"none";applySettings();pushHist()};
+$("#footerText").addEventListener("input",function(){state.settings.footerText=this.value;applySettings();pushHistSoon()});
+$("#optWatermark").onchange=function(){state.settings.watermark=this.checked;$("#watermarkText").style.display=this.checked?"block":"none";applySettings();pushHist()};
+$("#watermarkText").addEventListener("input",function(){state.settings.watermarkText=this.value;applySettings();pushHistSoon()});
+$("#optNameRoll").onchange=function(){state.settings.nameRoll=this.checked;renderHeader();applySettings();pushHist()};
+$("#optInstr").onchange=function(){state.settings.showInstr=this.checked;applySettings();pushHist()};
+$("#resetDefaults").onclick=function(){var keep=state.settings.subStyle;state.settings=defaultSettings();state.settings.subStyle=keep;if(window.innerWidth<=860)state.settings.zoom=Math.max(35,Math.floor((window.innerWidth-28)/794*100));
+ syncControls();renderAll();pushHist();toast("ডিফল্ট সেটিংস ফিরে এসেছে")};
+function syncControls(){
+ var s=state.settings;
+ $("#fontSel").value=s.font;$("#baseSizeSel").value=s.baseSize;$("#lineSpacingSel").value=s.lineSpacing;
+ $("#zoomRange").value=s.zoom;$("#zoomOut").textContent=toBn(s.zoom)+"%";
+ $("#marginRange").value=s.margin;$("#marginOut").textContent=toBn(s.margin);
+ $("#qGapRange").value=s.qGap;$("#qGapOut").textContent=toBn(s.qGap);
+ $("#lineGapRange").value=Math.round(s.lineSpacing*100);$("#lineGapOut").textContent=toBn(s.lineSpacing.toFixed(2));
+ $("#langSel").value=s.lang;$("#optPageNum").checked=s.pageNum;$("#optFooter").checked=s.footer;
+ $("#footerText").value=s.footerText;$("#footerText").style.display=s.footer?"block":"none";
+ $("#optWatermark").checked=s.watermark;$("#watermarkText").value=s.watermarkText;
+ $("#watermarkText").style.display=s.watermark?"block":"none";
+ $("#optNameRoll").checked=s.nameRoll;$("#optInstr").checked=s.showInstr;
+ var st=SUB_STYLES.filter(function(x){return x.id===s.subStyle})[0];if(st)$("#subStyleLab").textContent=st.label;
+ syncSegs();
+}
+
+/* ---------- file actions ---------- */
+function examplePaper(){
+ var p=blankPaper();
+ p.header={school:"রাজিবপুর সরকারি উচ্চ বিদ্যালয়",address:"রাজিবপুর, কুড়িগ্রাম",exam:"অর্ধবার্ষিক পরীক্ষা, ২০২৬",cls:"অষ্টম",subject:"গণিত",time:"২ ঘণ্টা ৩০ মিনিট",fullMarks:"১০০",setLabel:"সেট-ক"};
+ p.settings.showSet=true;p.settings.nameRoll=true;
+ p.blocks=[
+  {id:uid(),type:"instruction",html:"<b>নির্দেশনা:</b> ডান পাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক। সব প্রশ্নের উত্তর দিতে হবে।",align:"left",gap:0},
+  {id:uid(),type:"section",html:"ক বিভাগ — বহুনির্বাচনি প্রশ্ন",align:"center",gap:0},
+  {id:uid(),type:"question",html:"কোনটি মৌলিক সংখ্যা?",marks:"১",subs:[],optStyle:"bn",options:["৯","১৫","১৭","২১"],align:"left",gap:0},
+  {id:uid(),type:"question",html:"x² − ৫x + ৬ = ০ সমীকরণের মূলদ্বয় কোনটি?",marks:"১",subs:[],optStyle:"bn",options:["২, ৩","−২, −৩","১, ৬","−১, −৬"],align:"left",gap:0},
+  {id:uid(),type:"section",html:"খ বিভাগ — সৃজনশীল প্রশ্ন",align:"center",gap:0},
+  {id:uid(),type:"creative",html:"রহিম একটি আয়তাকার বাগান তৈরি করলেন, যার দৈর্ঘ্য প্রস্থের দ্বিগুণ এবং পরিসীমা ৬০ মিটার।",marks:"",subStyle:"bn",
+   subs:[{html:"বাগানটির প্রস্থ কত?",marks:"১"},{html:"বাগানটির ক্ষেত্রফল নির্ণয় কর।",marks:"২"},{html:"প্রতি বর্গমিটারে ৫০ টাকা খরচ হলে মোট খরচ কত?",marks:"৩"},{html:"দৈর্ঘ্য ৫ মিটার বাড়ালে ক্ষেত্রফল কত বাড়বে? বিশ্লেষণ কর।",marks:"৪"}],options:[],align:"left",gap:0},
+  {id:uid(),type:"question",html:"সরল কর: <span class=\"frac\"><span class=\"num\">৩</span><span class=\"den\">৪</span></span> + <span class=\"frac\"><span class=\"num\">৫</span><span class=\"den\">৬</span></span> − <span class=\"blank\">&nbsp;</span>",marks:"৫",subs:[],options:[],align:"left",gap:0},
+  {id:uid(),type:"table",cells:[["শ্রেণি","শিক্ষার্থী সংখ্যা"],["ষষ্ঠ","৪৫"],["সপ্তম","৩৮"],["অষ্টম","৪২"]],align:"left",gap:0}
+ ];
+ return p;
+}
+$("#newPaper").onclick=function(){
+ openModal('<h2>নতুন পেপার</h2><p>বর্তমান পেপার মুছে নতুন খালি পেপার শুরু হবে। নিশ্চিত তো?</p>'
+ +'<div class="mRow"><button class="mCancel" id="mCancel">বাতিল</button><button class="mOk" id="mOk">নতুন পেপার</button></div>');
+ $("#mOk").onclick=function(){closeModal();state=blankPaper();selectedId=null;syncControls();renderAll();pushHist();toast("নতুন পেপার তৈরি")};
+ $("#mCancel").onclick=closeModal;
+};
+function loadExample(){state=examplePaper();selectedId=null;syncControls();renderAll();pushHist();toast("উদাহরণ পেপার লোড হয়েছে")}
+$("#examplePaper").onclick=loadExample;
+$("#helpExample").onclick=function(){$("#helpCard").classList.remove("open");loadExample()};
+$("#savedPapers").onclick=function(){
+ var list=savedPapers.length?savedPapers.map(function(p,i){
+   return '<div class="listItem"><span class="nm">'+esc(p.name)+'</span><button data-open="'+i+'">খুলুন</button><button data-del="'+i+'">মুছুন</button></div>'}).join("")
+  :'<p class="emptyNote">এখনো কোনো পেপার সেভ করা হয়নি।</p>';
+ openModal('<h2>সেভ করা পেপার</h2>'+list
+ +'<label class="fl">বর্তমান পেপার সেভ করুন</label><input class="full" id="mSaveName" placeholder="পেপারের নাম লিখুন">'
+ +'<div class="mRow"><button class="mCancel" id="mCancel">বন্ধ করুন</button><button class="mOk" id="mSave">সেভ করুন</button></div>');
+ $("#mCancel").onclick=closeModal;
+ $("#mSave").onclick=function(){var nm=$("#mSaveName").value.trim()||state.header.school||"নামহীন পেপার";
+  savedPapers.push({name:nm,data:snapshot()});persistSaved();toast("পেপার সেভ হয়েছে: "+nm);$("#savedPapers").onclick()};
+ $("#modal").querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){
+  closeModal();state=normalizePaper(JSON.parse(savedPapers[+b.dataset.open].data));selectedId=null;syncControls();renderAll();pushHist();toast("পেপার খোলা হয়েছে")}});
+ $("#modal").querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+  savedPapers.splice(+b.dataset.del,1);persistSaved();$("#savedPapers").onclick()}});
+};
+$("#schoolTpl").onclick=function(){
+ var list=schoolTpls.map(function(t,i){
+  return '<div class="listItem"><span class="nm">'+esc(t.name)+'</span><button data-apply="'+i+'">ব্যবহার করুন</button></div>'}).join("");
+ openModal('<h2>স্কুল টেমপ্লেট</h2>'+list
+ +'<label class="fl">বর্তমান হেডার টেমপ্লেট হিসেবে সেভ করুন</label><input class="full" id="mTplName" placeholder="টেমপ্লেটের নাম">'
+ +'<div class="mRow"><button class="mCancel" id="mCancel">বন্ধ করুন</button><button class="mOk" id="mSave">সেভ করুন</button></div>');
+ $("#mCancel").onclick=closeModal;
+ $("#mSave").onclick=function(){var nm=$("#mTplName").value.trim()||state.header.school||"আমার স্কুল";
+  var h=state.header;schoolTpls.push({name:nm,school:h.school,address:h.address,exam:h.exam,cls:h.cls,subject:h.subject});
+  persistTpls();toast("টেমপ্লেট সেভ হয়েছে");$("#schoolTpl").onclick()};
+ $("#modal").querySelectorAll("[data-apply]").forEach(function(b){b.onclick=function(){
+  var t=schoolTpls[+b.dataset.apply];
+  state.header.school=t.school;state.header.address=t.address;state.header.exam=t.exam;
+  state.header.cls=t.cls;state.header.subject=t.subject;
+  closeModal();renderAll();pushHist();toast("টেমপ্লেট বসানো হয়েছে")}});
+};
+$("#exportBtn").onclick=function(){
+ var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download=(state.header.school||"question-paper").replace(/[^\w\u0980-\u09FF-]+/g,"-")+".json";
+ document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ toast("পেপার এক্সপোর্ট হয়েছে");
+};
+$("#importBtn").onclick=function(){$("#importFile").click()};
+$("#importFile").addEventListener("change",function(){
+ var f=this.files[0];this.value="";if(!f)return;
+ var rd=new FileReader();
+ rd.onload=function(){try{var p=JSON.parse(rd.result);
+   if(!p.header||!Array.isArray(p.blocks))throw new Error("bad");
+   p.settings=Object.assign(defaultSettings(),p.settings||{});
+   state=p;selectedId=null;syncControls();renderAll();pushHist();toast("পেপার ইমপোর্ট হয়েছে");
+  }catch(e){toast("ফাইলটি পড়া যায়নি — সঠিক এক্সপোর্ট ফাইল বাছুন")}};
+ rd.readAsText(f);
+});
+
+/* ---------- modal / toast / help / print ---------- */
+function openModal(html){$("#modal").innerHTML=html;$("#modalBack").classList.add("open")}
+function closeModal(){$("#modalBack").classList.remove("open")}
+$("#modalBack").addEventListener("click",function(e){if(e.target===this)closeModal()});
+var toastTimer=null;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+$("#helpBtn").onclick=function(){$("#helpCard").classList.toggle("open")};
+$("#helpClose").onclick=function(){$("#helpCard").classList.remove("open")};
+$("#undoBtn").onclick=undo;$("#redoBtn").onclick=redo;
+$("#printBtn").onclick=function(){
+ selectedId=null;$$("#blocks .block").forEach(function(el){el.classList.remove("sel")});placeCtx();
+ $$(".menu").forEach(function(x){x.classList.remove("open")});
+ $("#helpCard").classList.remove("open");closeModal();
+ saveAutosave();
+ var prevTitle=document.title;
+ var name=(state.header.school||"").replace(/<[^>]*>/g,"").trim();
+ document.title=name?name+" — প্রশ্নপত্র":"প্রশ্নপত্র";
+ window.print();
+ setTimeout(function(){document.title=prevTitle},500);
+};
+window.addEventListener("beforeprint",function(){
+ $$("#blocks .block").forEach(function(el){el.classList.remove("sel")});
+ $("#ctxBar").style.display="none";
+});
+
+
+/* ---------- init ---------- */
+function fitZoom(){return Math.max(35,Math.min(100,Math.floor((window.innerWidth-28)/794*100)))}
+if(window.innerWidth<=860&&state.settings.zoom>fitZoom()){state.settings.zoom=fitZoom();syncControls();applySettings()}
+syncControls();renderAll();pushHist();updUndo();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){applySettings()});
+if(!restoredAutosave&&window.innerWidth>860)setTimeout(function(){$("#helpCard").classList.add("open")},500);
+</script>
+</body>
+</html>
