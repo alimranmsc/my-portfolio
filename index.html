@@ -50,10 +50,22 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:44px 0
 #menuBtn span{display:block;height:3px;background:var(--ink);border-radius:3px;margin:5px 0}
 @media(max-width:900px){.hero,.about,.contact{grid-template-columns:1fr}.g4,.g3{grid-template-columns:1fr 1fr}#menuBtn{display:block;margin-left:auto}nav{display:none;order:3;width:100%;flex-direction:column;gap:4px;padding:12px 0}nav.open{display:flex}nav a{margin:0;padding:12px 10px;border-bottom:1px solid var(--line);font-size:17px}.nav{flex-wrap:wrap}}
 @media(max-width:560px){.g4,.g3,.g2,.fgrid{grid-template-columns:1fr}section{padding:70px 0}}
+
+#halo{transition:width .25s,height .25s,opacity .25s;z-index:1}
+#halo.grow{width:520px;height:520px;opacity:.22}
+#cursorDot{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--accent);opacity:.55;pointer-events:none;transform:translate(-50%,-50%);z-index:2}
+@media(pointer:coarse){#halo,#cursorDot{display:none}}
+.hero-left,.hero-photo,.hero-right{animation:heroUp .9s ease both}
+.hero-photo{animation-delay:.15s}.hero-right{animation-delay:.3s}
+.hero-left h1,.hero-right h1{animation:heroUp 1s .1s ease both}
+@keyframes heroUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+#floatCta{opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;transform:translateY(12px)}
+#floatCta.show{opacity:1;pointer-events:auto;transform:none}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PFNBF26R" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
-<div id="progress"></div><div id="halo"></div>
+<div id="progress"></div><div id="halo"></div><div id="cursorDot"></div>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="mono">AI</span><span><b>Md. Al Imran</b><small>Digital Marketing Consultant — B2B Leads & Meta Ads</small></span></a>
 <nav id="mainNav"><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#experience">Experience</a><a href="#profiles">Profiles</a></nav>
@@ -216,15 +228,15 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:44px 0
 <script>
 const b=document.getElementById('themeBtn');
 function setTheme(t){document.documentElement.dataset.theme=t;b.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
-b.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);toast(t==='dark'?'Dark mode on':'Light mode on')};
 try{const s=localStorage.getItem('theme');if(s)setTheme(s)}catch(e){}
-addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.getElementById('floatCta').style.display=h.scrollTop>600?'block':'none'});
-addEventListener('mousemove',e=>{const o=document.getElementById('halo');o.style.left=e.clientX+'px';o.style.top=e.clientY+'px'});
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';document.getElementById('floatCta').classList.toggle('show',h.scrollTop>600)});
+addEventListener('mousemove',e=>{const o=document.getElementById('halo'),d=document.getElementById('cursorDot');o.style.left=e.clientX+'px';o.style.top=e.clientY+'px';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';o.classList.toggle('grow',!!e.target.closest('a,button,summary,input,select,textarea'))});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');
  if(e.target.dataset&&e.target.dataset.count){const el=e.target,end=+el.dataset.count;let n=0;const step=Math.max(1,Math.ceil(end/40));const iv=setInterval(()=>{n+=step;if(n>=end){n=end;clearInterval(iv)}el.textContent=n},30)}
  if(e.target.dataset&&e.target.dataset.w)e.target.style.width=e.target.dataset.w+'%';
  io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal,[data-count],[data-w]').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*0.08+'s'});document.querySelectorAll('.reveal,[data-count],[data-w]').forEach(el=>io.observe(el));
 function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:999px;z-index:99';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 document.getElementById('copyEmail').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('alimran0198488@gmail.com');toast('Email copied')};
 document.getElementById('copyBrief').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('Service: B2B Lead Generation / Facebook Ads\nIdeal customer:\nIndustry:\nLocation:\nQuantity/Package:\nBudget:\nTimeline:');toast('Brief template copied')};
