@@ -180,7 +180,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:44px 0
 <div class="card" style="margin-top:36px"><p class="eyebrow">Official Portfolio</p><h3>Md. Al Imran — Digital Marketing Specialist in Mymensingh, Bangladesh</h3><p>This is the official portfolio website of <strong>Md. Al Imran</strong>. His main services are <strong>B2B Lead Generation</strong> and <strong>Facebook Ads</strong>, with YouTube SEO, Social Media Marketing and Instagram Hashtag Research as supporting services. 1 year of experience, self-employed, working remotely from Mymensingh, Bangladesh.</p><p>Official profiles: <a href="https://www.linkedin.com/in/alimranmsc/">LinkedIn</a> · <a href="https://www.fiverr.com/alimranmsc">Fiverr</a> · <a href="https://www.facebook.com/alimranbsc/">Facebook</a> · <a href="https://www.instagram.com/alimranbsc/">Instagram</a></p></div>
 </div></section>
 
-<section id="contact"><div class="wrap"><div class="head"><p class="eyebrow">07 — Contact</p><h2>Get leads — or place an order</h2><p>Use the form below — it opens your email app with your message ready to send to alimran0198488@gmail.com. I reply as soon as I can.</p></div>
+<section id="contact"><div class="wrap"><div class="head"><p class="eyebrow">07 — Contact</p><h2>Get leads — or place an order</h2><p>Use the form below — your message will go straight to my email alimran0198488@gmail.com, and you will get an automatic reply confirming I received it.</p></div>
 <div class="contact"><div class="card"><h3>Md. Al Imran</h3><p>B2B Lead Generation & Facebook Ads Specialist<br>Based in Mymensingh, Bangladesh • Working remotely</p>
 <p><strong>Email:</strong> <a href="mailto:alimran0198488@gmail.com">alimran0198488@gmail.com</a><br>
 <strong>Best for:</strong> Businesses needing leads, brands running ads, creators<br>
@@ -194,7 +194,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:44px 0
 <p><a class="btn" href="mailto:alimran0198488@gmail.com">Email Me Directly</a> <button class="btn ghost" id="copyEmail">Copy Email Address</button></p>
 <p><a class="btn ghost" href="#pricing">View Packages</a></p></div>
 <div class="card"><p class="eyebrow">Lead / Quote Form</p><h3>Request a quote</h3><p>Tell me about your business and who your ideal customer is.</p>
-<form id="contactForm"><div class="fgrid">
+<form id="contactForm" action="https://formsubmit.co/alimran0198488@gmail.com" method="POST"><input type="hidden" name="_subject" value="New portfolio enquiry — Md. Al Imran"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="hidden" name="_autoresponse" value="Assalamu alaikum, thank you for your message. I have received your enquiry and will reply as soon as possible. — Md. Al Imran, B2B Lead Generation & Facebook Ads Specialist"><input type="hidden" name="_next" value="https://alimranmsc.github.io/my-portfolio/#contact"><div class="fgrid">
 <label>Your name *<input name="name" required></label><label>Your email *<input name="email" type="email" required></label>
 <label>Company<input name="company"></label><label>Country<input name="country"></label>
 <label>Service<select name="service"><option>B2B Lead Generation</option><option>Facebook Ads</option><option>YouTube SEO</option><option>Social Media Marketing</option><option>Instagram Hashtag Research</option></select></label>
@@ -203,7 +203,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:44px 0
 <label>Budget<input name="budget"></label><label>Timeline<input name="timeline"></label></div>
 <label>Message *<textarea name="message" rows="5" required></textarea></label>
 <button class="btn" type="submit" style="width:100%">Send via Email →</button>
-<p><small>Submitting opens your email app addressed to alimran0198488@gmail.com with your details filled in — just press send there.</small></p></form></div></div></div></section>
+<p><small>Your message goes to alimran0198488@gmail.com and an automatic confirmation reply will be sent to your email.</small></p></form></div></div></div></section>
 
 <footer><div class="wrap"><p><strong>Md. Al Imran</strong> — Digital Marketing Specialist · Mymensingh, Bangladesh</p>
 <p>B2B Lead Generation • Facebook Ads • YouTube SEO • Social Media • Instagram Hashtag Research</p>
@@ -225,6 +225,5 @@ document.querySelectorAll('.reveal,[data-count],[data-w]').forEach(el=>io.observ
 function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:999px;z-index:99';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 document.getElementById('copyEmail').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('alimran0198488@gmail.com');toast('Email copied')};
 document.getElementById('copyBrief').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText('Service: B2B Lead Generation / Facebook Ads\nIdeal customer:\nIndustry:\nLocation:\nQuantity/Package:\nBudget:\nTimeline:');toast('Brief template copied')};
-document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this);var t='Assalamu alaikum, I am '+f.get('name')+' ('+f.get('email')+'). Service: '+f.get('service')+'. Company: '+(f.get('company')||'-')+', Country: '+(f.get('country')||'-')+', Quantity: '+(f.get('quantity')||'-')+', Industry: '+(f.get('industry')||'-')+', Location: '+(f.get('location')||'-')+', Budget: '+(f.get('budget')||'-')+', Timeline: '+(f.get('timeline')||'-')+'. '+f.get('message');window.location.href='mailto:alimran0198488@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+f.get('name'))+'&body='+encodeURIComponent(t);});
 const mb=document.getElementById('menuBtn'),mn=document.getElementById('mainNav');mb.onclick=()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o)};mn.querySelectorAll('a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false')});
 </script></body></html>
