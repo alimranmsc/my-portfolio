@@ -8,8 +8,20 @@
   </url>
   <url>
     <loc>https://alimranmsc.github.io/my-portfolio/leadreach/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://alimranmsc.github.io/my-portfolio/leadreach/blog/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://alimranmsc.github.io/my-portfolio/leadreach/blog/b2b-lead-generation-guide/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>
